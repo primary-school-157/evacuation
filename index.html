@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>فرضية انقطاع التيار</title>
+<meta name="claude:search" content="Arabic school safety drill for a power outage. Staff enter a name and role, answer ten questions while the windows of a dark illustrated school light up, then their answers go to the coordinator's form. Also: evacuation simulation, emergency drill quiz.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
+<style>
+/* Night school: one palette in both themes */
+:root{color-scheme:light;--night:#0c2b30;--ground:#123c40;--paper:#fff;--ink:#0e2529;--soft:#e6f0ee;--line:#b4c9c7;--exit:#0a7a4f;--glow:#ffdf94;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,Tahoma,sans-serif;line-height:1.3;margin:0}
+h2{font-size:23px}
+.in{max-width:760px;margin:auto;padding-inline:18px}
+button,.btn{font:600 16px/1.3 "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:48px;padding:10px 20px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+.main{background:var(--exit);border-color:var(--exit);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #1c9c6b;outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--night);color:#fff;overflow:clip}
+nav{display:flex;gap:6px;padding-block:12px}
+nav a{color:#fff;text-decoration:none;padding:9px 14px;min-height:44px;border-radius:10px;font-weight:600;font-size:15px}
+nav a[aria-current]{background:#fff;color:var(--night)}
+header h1{font-size:clamp(32px,7vw,48px);margin-top:14px}
+header p{margin:8px 0 0;color:#d3e6e4}
+header svg{display:block;width:100%;overflow:visible;margin-top:10px}
+.pane{fill:#1d4a50;transition:fill .6s}
+.on .pane{fill:var(--glow)}
+.beam{opacity:0;transition:opacity .6s}.on .beam{opacity:.16}
+.small h1,.small .lead{display:none}
+.small svg{max-width:520px;margin-inline:auto}
+</style>
+<header id="top">
+ <div class="in">
+  <nav aria-label="الأقسام"><a href="#start">المحاكاة</a><a href="#roles">الأدوار</a></nav>
+  <h1>انقطع التيار… هل أنتِ جاهزة؟</h1>
+  <p class="lead">١٠ أسئلة قصيرة، ومع كل إجابة تضيء نافذة.</p>
+  <svg viewBox="0 0 800 330" role="img" aria-label="مدرسة مظلمة تضيء نوافذها مع كل إجابة، ولوحة مخرج مضيئة فوق الباب">
+   <defs>
+    <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#2b646a"/><stop offset="1" stop-color="#3b7c80"/></linearGradient>
+    <g id="w"><path class="beam" fill="#ffdf94" d="M0 52H56L74 84H-18Z"/><rect class="pane" width="56" height="52" rx="3"/><path d="M28 0V52M0 24H56" stroke="#0c2b30" stroke-width="4"/><path d="M-4 54H60" stroke="#6fa8a8" stroke-width="5"/></g>
+   </defs>
+   <circle cx="92" cy="42" r="20" fill="#e6f0ee"/><circle cx="101" cy="37" r="18" fill="#0c2b30"/>
+   <path fill="#11383d" d="M-2000 290V205H-60V170H20V195H70V150H130V290ZM670 290V160H730V190H790V145H860V205H2800V290Z"/>
+   <rect x="-2000" y="280" width="4800" height="400" fill="#123c40"/>
+   <path fill="#0a2327" d="M120 282H680L740 306H70Z"/>
+   <rect x="120" y="84" width="560" height="200" fill="url(#wall)"/>
+   <rect x="108" y="70" width="584" height="16" rx="3" fill="#6fa8a8"/>
+   <rect x="120" y="86" width="560" height="7" fill="#1f5359"/>
+   <rect x="120" y="180" width="560" height="7" fill="#245a60"/>
+   <g id="wins"><g transform="translate(602 108)"><use href="#w"/></g></g>
+   <rect x="346" y="212" width="108" height="72" fill="#0a2327"/><path d="M400 214V284" stroke="#3b7c80" stroke-width="4"/><circle cx="392" cy="250" r="3" fill="#cfe"/><circle cx="408" cy="250" r="3" fill="#cfe"/>
+   <path fill="#2fd08a" opacity=".2" d="M346 212H454L520 312H280Z"/>
+   <rect x="362" y="190" width="76" height="22" rx="3" fill="#12a86b"/><text x="400" y="206" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" font-family="Alexandria,Tahoma">مخرج</text>
+   <path d="M730 312V222" stroke="#9cc4c2" stroke-width="5"/><rect x="694" y="186" width="72" height="44" rx="5" fill="#12a86b"/><text x="730" y="205" text-anchor="middle" font-size="14" font-weight="700" fill="#fff" font-family="Alexandria,Tahoma">نقطة<tspan x="730" dy="17">التجمع</tspan></text>
+  </svg>
+ </div>
+</header>
+
+<style>
+main{padding-block:26px 48px}
+.note{background:var(--soft);padding:10px 14px;border-radius:10px;font-size:15px;margin:18px 0 0}
+label{display:block;font-weight:600;margin-top:16px}
+input,select,textarea{width:100%;font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;min-height:50px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);margin-top:6px}
+.wide{width:100%;margin-top:18px;min-height:54px;font-size:18px}
+#duty{margin:10px 0 0;color:var(--exit);font-weight:600}
+.opt{width:100%;justify-content:flex-start;text-align:start;margin-top:10px;gap:12px;padding:13px 16px;font-weight:400;font-size:17px;line-height:1.5}
+.opt b{flex:none}.opt i{margin-inline-start:auto;font-style:normal;font-weight:600;font-size:14px;flex:none}
+.opt:disabled{opacity:1}
+.good{background:#dcf3e8;border-color:var(--exit)}.good i{color:var(--exit)}
+.wrong{background:#fdeceb;border-color:var(--bad)}.wrong i{color:var(--bad)}
+.count{margin:0 0 6px;font-size:15px;color:#3f5c60}
+#fb{margin:14px 0 0;font-weight:600;min-height:27px}
+.score{font:700 58px/1.2 Alexandria,Tahoma,sans-serif;color:var(--exit);margin:4px 0}
+</style>
+<main class="in">
+ <section id="v-start">
+  <form id="form">
+   <h2>ابدئي المحاكاة</h2>
+   <label for="name">الاسم</label><input id="name" autocomplete="name" required maxlength="60">
+   <label for="role">دورك في الخطة</label><select id="role" required><option value="">اختاري الدور</option></select>
+   <p id="duty" aria-live="polite" hidden></p>
+   <button class="main wide">ابدئي</button>
+   <p class="note">تمرين عن بُعد فقط: لا إخلاء فعلي ولا اتصال بجهات الطوارئ. يُرسل اسمك ودورك وإجاباتك للمنسقة عند الانتهاء.</p>
+  </form>
+  <div id="quiz" hidden>
+   <p class="count" id="count"></p>
+   <h2 id="q" tabindex="-1"></h2>
+   <div id="opts"></div>
+   <p id="fb" aria-live="polite"></p>
+   <button class="main wide" id="next" disabled>التالي</button>
+  </div>
+  <div id="done" hidden>
+   <h2 id="thanks" tabindex="-1"></h2>
+   <p class="score" id="score"></p>
+   <p style="margin:0">إجابات صحيحة</p>
+   <p class="note" id="state" role="status"></p>
+   <button class="main wide" id="retry">إعادة الإرسال</button>
+   <a class="btn wide" id="open" target="_blank" rel="noopener" style="margin-top:10px">فتح النموذج المعبأ</a>
+   <button class="wide" id="again" style="margin-top:10px">مشاركة جديدة</button>
+  </div>
+ </section>
+
+ <style>
+ dl{margin:14px 0 0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+ dt{font-weight:600}dd{margin:0}
+ .meet{background:var(--exit);color:#fff;border-radius:12px;padding:14px 18px;font-weight:600;margin:14px 0 0}
+ </style>
+ <section id="v-roles" hidden>
+  <h2>دور كل واحدة أثناء الإخلاء</h2>
+  <p class="meet">نقطة التجمع: الساحة الخارجية</p>
+  <dl id="list"></dl>
+ </section>
+
+</main>
+
+<script>
+{
+// Google Form that receives the answers; ids are in form order: name, role, score, questions 1-10
+const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScI_Nk2WSTovKEZ4Wn7ruH74mucgo5G-Au3wJDp3y0kQNiT2Q/';
+const ENTRY = [2103904734,1259379272,1863479525,76606484,2031313161,628381175,1387632859,1550838933,1117747604,131638315,1237749417,1359437748,604850445];
+
+const ROLES = [
+ ['مديرة المدرسة','قيادة الإخلاء والإشراف العام على تنفيذ الخطة.'],
+ ['وكيلة المدرسة','متابعة تنفيذ الخطة والتنسيق مع فرق الإخلاء.'],
+ ['مسؤولة الأمن والسلامة','متابعة الفرضية والتنسيق بين الفرق والتوثيق.'],
+ ['معلمة داخل الفصل','إيقاف الدرس وتوجيه الطالبات بهدوء إلى نقطة التجمع وحصرهن.'],
+ ['معلمة خارج الفصل','المساعدة في تنظيم خروج الطالبات.'],
+ ['إدارية أو مراقبة','التأكد من خلو الفصول والممرات ودورات المياه.'],
+ ['فريق الإنقاذ','التأكد من عدم وجود طالبات متأخرات أو محتجزات.'],
+ ['فريق الإطفاء','التعامل مع أي حريق مصاحب وفق إجراءات السلامة.'],
+ ['الموجهة الصحية وفريق الإسعافات','متابعة الحالات الصحية وتقديم الإسعافات الأولية.'],
+ ['الموجهة الطلابية','تهدئة الطالبات وتقديم الدعم النفسي.'],
+ ['مسؤولة نقطة التجمع','حصر الطالبات والموظفات والتأكد من اكتمال العدد.'],
+ ['المستخدمة','المساعدة في الإخلاء والتأكد من خلو دورات المياه.'],
+ ['الحارس','متابعة البوابات الخارجية والتنسيق مع الجهات المختصة.']
+];
+// [question, options, index of correct option (-1 = self-assessment, not scored)]
+const QS = [
+ ['ما أول إجراء تتخذينه عند انقطاع التيار الكهربائي بشكل مفاجئ؟',['مغادرة المكان مباشرة.','المحافظة على الهدوء وإبلاغ الإدارة.','محاولة إصلاح العطل الكهربائي.'],1],
+ ['ما دور المعلمة أثناء انقطاع التيار الكهربائي؟',['تهدئة الطالبات والمحافظة على سلامتهن وانتظار التوجيهات.','مغادرة الفصل.','السماح للطالبات بالخروج عشوائيًا.'],0],
+ ['من المسؤول عن اتخاذ قرار الإخلاء؟',['المعلمات.','الطالبات.','مديرة المدرسة بصفتها قائدة الإخلاء.'],2],
+ ['هل يستوجب انقطاع التيار الكهربائي الإخلاء الفوري في جميع الحالات؟',['نعم.','لا، يعتمد على تقييم الحالة ومدى خطورتها.'],1],
+ ['ما الإجراء المناسب عند استمرار انقطاع الكهرباء وأصبحت البيئة المدرسية غير آمنة؟',['تجاهل الوضع.','مواصلة الدراسة.','تنفيذ الإخلاء وفق توجيهات إدارة المدرسة.'],2],
+ ['ما الإجراء الصحيح عند صدور قرار الإخلاء؟',['التوجه عبر المسارات الآمنة إلى نقطة التجمع وحصر الطالبات.','العودة لجمع الأغراض الشخصية.','الخروج العشوائي.'],0],
+ ['ما التصرف الصحيح عند ملاحظة رائحة احتراق أو تصاعد دخان من الأجهزة الكهربائية؟',['محاولة إصلاح الجهاز.','الابتعاد عن مصدر الخطر وإبلاغ الإدارة فورًا وتفعيل إجراءات الطوارئ.','تجاهل الأمر.'],1],
+ ['هل تعرفين مسارات الإخلاء وموقع نقطة التجمع الآمنة؟',['نعم.','إلى حد ما.','لا.'],-1],
+ ['ما دور فريق الأمن والسلامة أثناء انقطاع التيار الكهربائي؟',['متابعة الحالة والتنسيق مع الإدارة وتنفيذ المهام المحددة في خطة الطوارئ.','مغادرة المدرسة.','عدم التدخل.'],0],
+ ['هل لديك معرفة بدورك ومسؤولياتك ضمن خطة الطوارئ المدرسية؟',['نعم.','إلى حد ما.','لا.'],-1]
+];
+const L = ['أ','ب','ج'], $ = id => document.getElementById(id);
+const ar = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const scored = QS.filter(q => q[2] >= 0).length;
+const blank = () => ({name:'', role:'', step:-1, ans:[]});
+let S = blank();
+
+// Windows of the school, lit from the right
+const spots = [[602,108],[512,108],[422,108],[322,108],[232,108],[142,108],[602,206],[512,206],[232,206],[142,206]];
+$('wins').innerHTML = spots.map(([x,y]) => `<g transform="translate(${x} ${y})">${$('w').innerHTML}</g>`).join('');
+
+$('role').insertAdjacentHTML('beforeend', ROLES.map(r => `<option>${r[0]}</option>`).join(''));
+$('list').innerHTML = ROLES.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+
+function save(){
+ try{ sessionStorage.setItem('drill', JSON.stringify(S)) }catch{}
+ window.claude?.hot?.snapshot(() => S);
+}
+function duty(){
+ const r = ROLES.find(r => r[0] === S.role);
+ $('duty').hidden = !r; $('duty').textContent = r ? 'مهمتك: ' + r[1] : '';
+}
+const points = () => QS.filter((q,i) => q[2] >= 0 && S.ans[i] === q[2]).length;
+
+const answers = () => new URLSearchParams([S.name, S.role, points(), ...QS.map((q,i) => `${L[S.ans[i]]}- ${q[1][S.ans[i]]}`)].map((v,i) => ['entry.' + ENTRY[i], v]));
+// The reply is opaque (no-cors): success means the request reached Google
+async function send(){
+ S.sent = 'wait'; save(); draw();
+ try{ await fetch(FORM + 'formResponse', {method:'POST', mode:'no-cors', body:answers()}); S.sent = 'ok' }
+ catch{ S.sent = 'fail' }
+ save(); draw();
+}
+function draw(focus){
+ const s = S.step, n = QS.length;
+ $('form').hidden = s >= 0; $('quiz').hidden = s < 0 || s >= n; $('done').hidden = s < n;
+ [...$('wins').children].forEach((g,i) => g.classList.toggle('on', S.ans[i] != null));
+ $('name').value = S.name; $('role').value = S.role; duty();
+ if (s >= 0 && s < n){
+  const [q, o, ok] = QS[s], a = S.ans[s], did = a != null;
+  $('count').textContent = `السؤال ${ar(s+1)} من ${ar(n)}`;
+  $('q').textContent = q;
+  $('opts').innerHTML = o.map((t,i) => {
+   const good = did && (ok < 0 ? i === a : i === ok), bad = did && ok >= 0 && i === a && a !== ok;
+   return `<button type="button" class="opt ${good?'good':bad?'wrong':''}" data-i="${i}" ${did?'disabled':''}><b>${L[i]}</b><span>${t}</span>${good && ok >= 0 ? '<i>الصحيحة</i>' : bad ? '<i>إجابتك</i>' : ''}</button>`;
+  }).join('');
+  $('fb').textContent = !did ? '' : ok >= 0 ? (a === ok ? 'أحسنتِ، إجابة صحيحة.' : 'الإجابة الصحيحة هي ' + L[ok] + '.')
+   : a === 0 ? 'ممتاز.' : s === 7 ? 'نقطة التجمع: الساحة الخارجية. راجعي مسار فصلك مع المنسقة.' : 'مهمتك: ' + (ROLES.find(r => r[0] === S.role)?.[1] ?? '');
+  $('next').disabled = !did; $('next').textContent = s === n-1 ? 'عرض النتيجة' : 'التالي';
+  if (focus) $('q').focus({preventScroll:true});
+ }
+ if (s >= n){
+  $('thanks').textContent = `شكرًا ${S.name}`;
+  $('score').textContent = `${ar(points())} من ${ar(scored)}`;
+  $('state').textContent = S.sent === 'ok' ? 'أُرسلت إجاباتك للمنسقة. يمكنك إغلاق الصفحة.' : S.sent === 'fail' ? 'لم تُرسل إجاباتك بعد. حاولي مرة أخرى، أو افتحي النموذج المعبأ واضغطي «إرسال».' : 'جارٍ إرسال إجاباتك…';
+  $('retry').hidden = $('open').hidden = S.sent !== 'fail';
+  $('again').hidden = S.sent !== 'ok';
+  $('open').href = FORM + 'viewform?usp=pp_url&' + answers();
+  if (focus) $('thanks').focus({preventScroll:true});
+ }
+ view();
+}
+function view(){
+ const h = location.hash === '#roles' ? 'roles' : 'start';
+ for (const v of ['start','roles']) $('v-'+v).hidden = v !== h;
+ document.querySelectorAll('nav a').forEach(a => a.hash === '#'+h ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+ $('top').classList.toggle('small', h !== 'start' || S.step >= 0);
+ document.querySelector('header svg').style.display = h === 'start' ? '' : 'none';
+}
+$('name').addEventListener('input', e => { S.name = e.target.value; save() });
+$('role').addEventListener('change', e => { S.role = e.target.value; duty(); save() });
+$('form').addEventListener('submit', e => { e.preventDefault(); S.name = $('name').value.trim(); if (!S.name){ draw(); $('name').focus(); return } S.step = 0; save(); draw(true); scrollTo(0,0) });
+$('opts').addEventListener('click', e => { const b = e.target.closest('.opt'); if (!b || b.disabled) return; S.ans[S.step] = +b.dataset.i; save(); draw(); $('next').focus({preventScroll:true}) });
+$('next').addEventListener('click', () => { S.step++; save(); draw(true); scrollTo(0,0); if (S.step === QS.length) send() });
+$('retry').addEventListener('click', send);
+$('again').addEventListener('click', () => { S = blank(); save(); draw(); scrollTo(0,0) });
+addEventListener('hashchange', () => { view(); scrollTo(0,0) });
+
+function boot(d){
+ let old; try{ old = JSON.parse(sessionStorage.getItem('drill')) }catch{}
+ S = {...blank(), ...old, ...d};
+ if (S.sent === 'wait') S.sent = 'fail';
+ draw();
+}
+boot();
+window.claude?.hot?.ready?.(d => { if (d && Object.keys(d).length) boot(d) });
+}
+</script>
+</body>
+</html>
