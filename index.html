@@ -2,8 +2,8 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>فرضية انقطاع التيار</title>
-<meta name="claude:search" content="Arabic school safety drill for a power outage. Staff enter a name and role, answer ten questions while the windows of a dark illustrated school light up, then their answers go to the coordinator's form. Also: evacuation simulation, emergency drill quiz.">
+<title>فرضية انقطاع التيار ١٥٧</title>
+<meta name="claude:search" content="Arabic school safety drill for a power outage. Staff enter a name and role, answer ten questions while the windows of a dark illustrated school light up, then their answers go to the coordinator's form. Other tabs hold a short animated video, the drill story and the six team roles. Also: evacuation simulation, emergency drill quiz.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap">
 <style>
@@ -27,9 +27,11 @@ button:disabled{opacity:.45;cursor:default}
 <style>
 header{background:var(--night);color:#fff;overflow:clip}
 nav{display:flex;gap:6px;padding-block:12px}
-nav a{color:#fff;text-decoration:none;padding:9px 14px;min-height:44px;border-radius:10px;font-weight:600;font-size:15px}
+nav a{color:#fff;text-decoration:none;padding:9px clamp(9px,2.8vw,14px);min-height:44px;border-radius:10px;font-weight:600;font-size:15px}
 nav a[aria-current]{background:#fff;color:var(--night)}
 header h1{font-size:clamp(32px,7vw,48px);margin-top:14px}
+header .school{color:#ffdf94;font-weight:600;font-size:18px}
+header h1{margin-top:2px!important}
 header p{margin:8px 0 0;color:#d3e6e4}
 header svg{display:block;width:100%;overflow:visible;margin-top:10px}
 .pane{fill:#1d4a50;transition:fill .6s}
@@ -40,9 +42,10 @@ header svg{display:block;width:100%;overflow:visible;margin-top:10px}
 </style>
 <header id="top">
  <div class="in">
-  <nav aria-label="الأقسام"><a href="#start">المحاكاة</a><a href="#roles">الأدوار</a></nav>
+  <nav aria-label="الأقسام"><a href="#start">المحاكاة</a><a href="#video">العرض</a><a href="#story">السيناريو</a><a href="#roles">الأدوار</a></nav>
+  <p class="lead school">المدرسة الابتدائية ١٥٧</p>
   <h1>انقطع التيار… هل أنتِ جاهزة؟</h1>
-  <p class="lead">١٠ أسئلة قصيرة، ومع كل إجابة تضيء نافذة.</p>
+  <p class="lead">٣٨٠ طالبًا وطالبة، وستة أدوار، و١٠ أسئلة قصيرة. مع كل إجابة تضيء نافذة.</p>
   <svg viewBox="0 0 800 330" role="img" aria-label="مدرسة مظلمة تضيء نوافذها مع كل إجابة، ولوحة مخرج مضيئة فوق الباب">
    <defs>
     <linearGradient id="wall" x1="0" x2="1"><stop offset="0" stop-color="#2b646a"/><stop offset="1" stop-color="#3b7c80"/></linearGradient>
@@ -112,12 +115,50 @@ input,select,textarea{width:100%;font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,san
  <style>
  dl{margin:14px 0 0}dl div{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px;padding:12px 0;border-top:1px solid var(--line)}
  dt{font-weight:600}dd{margin:0}
+ .team{border-top:1px solid var(--line);padding:16px 0}.team h3{font-size:18px}.team p{margin:4px 0 0}.team b{color:var(--exit)}.team .no b{color:var(--bad)}
  .meet{background:var(--exit);color:#fff;border-radius:12px;padding:14px 18px;font-weight:600;margin:14px 0 0}
  </style>
  <section id="v-roles" hidden>
-  <h2>دور كل واحدة أثناء الإخلاء</h2>
+  <h2>الأدوار الستة</h2>
   <p class="meet">نقطة التجمع: الساحة الخارجية</p>
+  <div id="six"></div>
+  <h2 style="margin-top:34px">مهام بقية المنسوبات</h2>
   <dl id="list"></dl>
+ </section>
+
+ <style>
+ video{display:block;width:100%;aspect-ratio:16/9;border-radius:14px;background:#0c2b30;margin-top:14px}
+ #v-video ul{padding-inline-start:22px;margin:8px 0 0}
+ </style>
+ <section id="v-video" hidden>
+  <h2>عندما ينقطع التيار</h2>
+  <video id="film" controls playsinline preload="none" poster="poster.jpg" src="evacuation-157.mp4" aria-label="فيديو مرسوم يشرح خطوات التصرف عند انقطاع التيار الكهربائي"></video>
+  <p class="count" style="margin-top:8px">أقل من دقيقة، مكتوب بدون صوت.</p>
+  <h2 style="margin-top:26px;font-size:19px">بعد المشاهدة، ناقشن</h2>
+  <ul><li>متى نبقى في مكاننا ومتى ننتقل؟</li><li>كيف نتأكد أن المسار آمن؟</li><li>من تبلّغ من عند وجود نقص في العدد؟</li></ul>
+  <a class="btn main wide" href="#story">اقرئي السيناريو</a>
+ </section>
+
+ <style>
+ .steps{list-style:none;margin:18px 0 0;padding:0}
+ .steps li{position:relative;padding:0;padding-inline-start:24px;padding-bottom:22px;border-inline-start:3px solid var(--line);margin-inline-start:9px}
+ .steps li::before{content:"";position:absolute;inset-inline-start:-12px;top:5px;width:21px;height:21px;border-radius:50%;background:#123c40;box-sizing:border-box;border:4px solid #fff;box-shadow:0 0 0 2px #123c40}
+ .steps li:last-child{border-color:transparent;padding-bottom:0}
+ .steps li:nth-child(n+4)::before{background:var(--exit);box-shadow:0 0 0 2px var(--exit)}
+ .steps h3{font-size:18px}.steps p{margin:4px 0 0}
+ </style>
+ <section id="v-story" hidden>
+  <h2>صباح بلا كهرباء</h2>
+  <p class="count" style="margin-top:4px">قصة تدريبية من الخيال، وليست حادثة وقعت. لا يوجد فيها دخان ولا حريق.</p>
+  <ol class="steps">
+   <li><h3>انقطاع مفاجئ</h3><p>الحصة الثالثة في الابتدائية ١٥٧، وفي المبنى ٣٨٠ طالبًا وطالبة. تنطفئ الإنارة ويتوقف التكييف في كل الأدوار. تهدّئ المعلمات الفصول، ويبقى الجميع في أماكنهم، ويصل البلاغ إلى الإدارة.</p></li>
+   <li><h3>درج مظلم</h3><p>تلاحظ مراقبة الدور أن أحد الأدراج بلا إنارة، فتبلّغ منسقة السلامة. يمنع فريق الإخلاء استخدامه، ويتأكد أن المسار الآخر المعتمد مضاء وسالك.</p></li>
+   <li><h3>قرار المديرة</h3><p>يطول الانقطاع ولم يعد البقاء في المبنى مناسبًا. تقرر المديرة الإخلاء، ويُبلَّغ القرار بوسيلة لا تعتمد على الكهرباء.</p></li>
+   <li><h3>خروج منظم</h3><p>يخرج كل فصل مع معلمته بهدوء، وتبقى الحقائب مكانها. ترافق موظفة مكلفة طالبة تحتاج إلى مساعدة. يجهز فريق الإسعافات موقعه، ويتواصل فريق الخدمات مع الفني المختص دون لمس اللوحات.</p></li>
+   <li><h3>العدد ناقص واحدة</h3><p>في الساحة الخارجية يظهر نقص طالبة في أحد الفصول. يراجع فريق الإنقاذ الكشوف مع المعلمات، فيجدها واقفة مع الفصل المجاور. يُصحَّح الحصر ويكتمل العدد.</p></li>
+   <li><h3>لا عودة دون إذن</h3><p>ما زال التيار مقطوعًا، فيبقى الجميع في الساحة حتى يُفحص المبنى وتأذن المديرة بالعودة. وتسجل المنسقة ملاحظتين: إنارة الدرج، ووسيلة التبليغ البديلة.</p></li>
+  </ol>
+  <a class="btn main wide" href="#start">ابدئي المحاكاة</a>
  </section>
 
 </main>
@@ -128,21 +169,26 @@ input,select,textarea{width:100%;font:16px/1.5 "IBM Plex Sans Arabic",Tahoma,san
 const FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScI_Nk2WSTovKEZ4Wn7ruH74mucgo5G-Au3wJDp3y0kQNiT2Q/';
 const ENTRY = [2103904734,1259379272,1863479525,76606484,2031313161,628381175,1387632859,1550838933,1117747604,131638315,1237749417,1359437748,604850445];
 
-const ROLES = [
- ['مديرة المدرسة','قيادة الإخلاء والإشراف العام على تنفيذ الخطة.'],
+// Six operational teams: [name, task, limits, what they report to leadership]
+const TEAMS = [
+ ['القيادة ومنسقة السلامة','تقييم الموقف، واتخاذ قرار الإخلاء، والتنسيق بين الفرق.','انقطاع الكهرباء وحده لا يعني الإخلاء؛ القرار بحسب الخطر وسلامة المسارات.','القرار وسببه، ووسيلة تبليغه، واكتمال العدد في النهاية.'],
+ ['الإطفاء ومكافحة الحريق','الاستعداد والتأكد أن طفايات الحريق جاهزة ويسهل الوصول إليها.','لا تشغيل للطفايات في التمرين، ولا دخول ممر مظلم غير آمن.','الجاهزية، وأي عائق أمام المعدات.'],
+ ['الإنقاذ والبحث','متابعة من لم يُحصر، والتأكد من عدم وجود متأخرات أو محتجزات.','لا تبحث واحدة بمفردها، ولا في مسار غير آمن.','آخر مكان شوهدت فيه المفقودة، ومتى، ومن أبلغ عنها.'],
+ ['الفرز والإسعافات الأولية','تجهيز نقطة إسعاف آمنة، ومتابعة الحالات بحسب أولويتها.','المساعدة في حدود التدريب، ولا تُعطى أدوية دون صلاحية.','عدد الحالات ومدى استعجالها والدعم المطلوب.'],
+ ['الإخلاء وتنظيم المسارات','التأكد من سلامة المسارات، وتنظيم خروج الفصول، ومساعدة من تحتاج.','لا درج مظلم، ولا مصعد، ولا مسار غير معتمد.','حالة المسارات، والفصول التي خرجت، ونتيجة الحصر.'],
+ ['فصل الخدمات','التواصل مع الفني المختص بشأن الكهرباء وبقية الخدمات.','لا فتح للوحات ولا إعادة للقواطع؛ قد يبقى التيار خطرًا رغم الانقطاع.','الخدمات المتأثرة، ومن تولّى العطل، وما تعذر عمله بأمان.']
+];
+const STAFF = [
  ['وكيلة المدرسة','متابعة تنفيذ الخطة والتنسيق مع فرق الإخلاء.'],
- ['مسؤولة الأمن والسلامة','متابعة الفرضية والتنسيق بين الفرق والتوثيق.'],
  ['معلمة داخل الفصل','إيقاف الدرس وتوجيه الطالبات بهدوء إلى نقطة التجمع وحصرهن.'],
  ['معلمة خارج الفصل','المساعدة في تنظيم خروج الطالبات.'],
  ['إدارية أو مراقبة','التأكد من خلو الفصول والممرات ودورات المياه.'],
- ['فريق الإنقاذ','التأكد من عدم وجود طالبات متأخرات أو محتجزات.'],
- ['فريق الإطفاء','التعامل مع أي حريق مصاحب وفق إجراءات السلامة.'],
- ['الموجهة الصحية وفريق الإسعافات','متابعة الحالات الصحية وتقديم الإسعافات الأولية.'],
  ['الموجهة الطلابية','تهدئة الطالبات وتقديم الدعم النفسي.'],
  ['مسؤولة نقطة التجمع','حصر الطالبات والموظفات والتأكد من اكتمال العدد.'],
  ['المستخدمة','المساعدة في الإخلاء والتأكد من خلو دورات المياه.'],
  ['الحارس','متابعة البوابات الخارجية والتنسيق مع الجهات المختصة.']
 ];
+const ROLES = [...TEAMS, ...STAFF];
 // [question, options, index of correct option (-1 = self-assessment, not scored)]
 const QS = [
  ['ما أول إجراء تتخذينه عند انقطاع التيار الكهربائي بشكل مفاجئ؟',['مغادرة المكان مباشرة.','المحافظة على الهدوء وإبلاغ الإدارة.','محاولة إصلاح العطل الكهربائي.'],1],
@@ -166,8 +212,9 @@ let S = blank();
 const spots = [[602,108],[512,108],[422,108],[322,108],[232,108],[142,108],[602,206],[512,206],[232,206],[142,206]];
 $('wins').innerHTML = spots.map(([x,y]) => `<g transform="translate(${x} ${y})">${$('w').innerHTML}</g>`).join('');
 
-$('role').insertAdjacentHTML('beforeend', ROLES.map(r => `<option>${r[0]}</option>`).join(''));
-$('list').innerHTML = ROLES.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
+$('role').insertAdjacentHTML('beforeend', [['الأدوار الستة',TEAMS],['بقية المنسوبات',STAFF]].map(([l,a]) => `<optgroup label="${l}">${a.map(r => `<option>${r[0]}</option>`).join('')}</optgroup>`).join(''));
+$('six').innerHTML = TEAMS.map(r => `<div class="team"><h3>${r[0]}</h3><p>${r[1]}</p><p class="no"><b>انتبهي:</b> ${r[2]}</p><p><b>ترفع للقيادة:</b> ${r[3]}</p></div>`).join('');
+$('list').innerHTML = STAFF.map(r => `<div><dt>${r[0]}</dt><dd>${r[1]}</dd></div>`).join('');
 
 function save(){
  try{ sessionStorage.setItem('drill', JSON.stringify(S)) }catch{}
@@ -217,9 +264,10 @@ function draw(focus){
  view();
 }
 function view(){
- const h = location.hash === '#roles' ? 'roles' : 'start';
- for (const v of ['start','roles']) $('v-'+v).hidden = v !== h;
+ const h = ['video','story','roles'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'start';
+ for (const v of ['start','video','story','roles']) $('v-'+v).hidden = v !== h;
  document.querySelectorAll('nav a').forEach(a => a.hash === '#'+h ? a.setAttribute('aria-current','page') : a.removeAttribute('aria-current'));
+ if (h !== 'video') $('film').pause();
  $('top').classList.toggle('small', h !== 'start' || S.step >= 0);
  document.querySelector('header svg').style.display = h === 'start' ? '' : 'none';
 }
